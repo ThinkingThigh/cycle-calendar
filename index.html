@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CycleCalendar 演示</title>
+  <link href="https://unpkg.com/layui@2.13.3/dist/css/layui.css" rel="stylesheet">
+  <style>
+    .demo-container {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+    .demo-item {
+      margin-bottom: 30px;
+      padding: 20px;
+      border: 1px solid #e6e6e6;
+      border-radius: 8px;
+      background: #fafafa;
+    }
+    .demo-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #333;
+    }
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 14px;
+    }
+    .code-example {
+      background: #f5f5f5;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 15px;
+      margin-top: 10px;
+      font-family: monospace;
+      font-size: 13px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-container">
+    <h1>CycleCalendar 演示</h1>
+    <p>基于 Layui 日期选择器的二次封装组件，支持初始值设置和日期范围限制。</p>
+    
+    <!-- 主要功能演示 -->
+    <div class="demo-item">
+      <div class="demo-title">带初始值和范围限制的日期选择器</div>
+      <p style="color: #666; margin-bottom: 15px;">
+        • 初始值：2026年2月24日<br>
+        • 可选范围：只能选择2月15日及以后的日期<br>
+        • 快捷选项：1个月、3个月、6个月、12个月后
+      </p>
+      
+      <div class="layui-form-item">
+        <label class="layui-form-label">选择日期：</label>
+        <div class="layui-input-inline">
+          <input type="text" id="main-date-picker" class="layui-input" placeholder="点击选择日期">
+        </div>
+      </div>
+      
+      <div class="result" id="result">选择结果将显示在这里...</div>
+      
+      <div class="code-example">
+<pre>// 设置默认日期和最小可选日期
+const defaultDate = '2026-02-24';  // 默认日期：2月24日
+const minDate = '2026-02-15';      // 最小可选日期：2月15日
+
+// 初始化日期选择器
+CycleCalendar.init('#date-picker', {
+  value: defaultDate,     // 设置初始值为2月24日
+  isInitValue: true,      // 将初始值填充到输入框
+  dateRange: {
+    min: minDate          // 只能选择2月15日及以后的日期
+  },
+  shortcuts: [
+    {
+      text: "1个月后",
+      value: function() {
+        const date = new Date();
+        date.setMonth(date.getMonth() + 1);
+        return date;
+      }
+    },
+    {
+      text: "3个月后", 
+      value: function() {
+        const date = new Date();
+        date.setMonth(date.getMonth() + 3);
+        return date;
+      }
+    },
+    {
+      text: "6个月后",
+      value: function() {
+        const date = new Date();
+        date.setMonth(date.getMonth() + 6);
+        return date;
+      }
+    },
+    {
+      text: "12个月后",
+      value: function() {
+        const date = new Date();
+        date.setMonth(date.getMonth() + 12);
+        return date;
+      }
+    }
+  ],
+  onConfirm: function(value, date) {
+    console.log('选择的日期:', value);
+  }
+});</pre>
+      </div>
+    </div>
+    
+    <!-- 操作按钮 -->
+    <div class="demo-item">
+      <div class="demo-title">实例操作</div>
+      <div class="layui-btn-group">
+        <button class="layui-btn" onclick="getValue()">获取当前值</button>
+        <button class="layui-btn layui-btn-warm" onclick="setTomorrow()">设置为2月25日</button>
+        <button class="layui-btn layui-btn-normal" onclick="setNextMonth()">设置为3月24日</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/layui@2.13.3/dist/layui.js"></script>
+  <script src="dist/cycle-calendar.min.js"></script>
+  <script>
+    let instance = null;
+    
+    layui.use(['laydate'], function() {
+      // 设置默认日期和最小可选日期
+      const defaultDate = '2026-02-24';  // 默认日期：2月24日
+      const minDate = '2026-02-15';      // 最小可选日期：2月15日
+      
+      // 调试信息
+      console.log('默认日期:', defaultDate);
+      console.log('最小日期:', minDate);
+      console.log('日期比较:', new Date(defaultDate) > new Date(minDate));
+      
+      // 初始化日期选择器
+      instance = CycleCalendar.init('#main-date-picker', {
+        value: defaultDate,     // 设置初始值为2月24日
+        isInitValue: true,      // 将初始值填充到输入框
+        dateRange: {
+          min: minDate          // 只能选择2月15日及以后的日期（其他日期被禁用）
+        },
+        shortcuts: [
+          {
+            text: "1个月后",
+            value: function() {
+              const date = new Date(defaultDate);
+              date.setMonth(date.getMonth() + 1);
+              return date;
+            }
+          },
+          {
+            text: "3个月后", 
+            value: function() {
+              const date = new Date(defaultDate);
+              date.setMonth(date.getMonth() + 3);
+              return date;
+            }
+          },
+          {
+            text: "6个月后",
+            value: function() {
+              const date = new Date(defaultDate);
+              date.setMonth(date.getMonth() + 6);
+              return date;
+            }
+          },
+          {
+            text: "12个月后",
+            value: function() {
+              const date = new Date(defaultDate);
+              date.setMonth(date.getMonth() + 12);
+              return date;
+            }
+          }
+        ],
+        onConfirm: function(value, date) {
+          const selectedDate = new Date(value);
+          const defaultDateObj = new Date(defaultDate);
+          const daysDiff = Math.ceil((selectedDate - defaultDateObj) / (1000 * 60 * 60 * 24));
+          
+          document.getElementById('result').innerHTML = 
+            `✓ 选择成功！<br>` +
+            `选择的日期: ${value}<br>` +
+            `年月日: ${date.year}-${date.month}-${date.date}<br>` +
+            `距离默认日期(2月24日): ${daysDiff} 天`;
+          
+          layui.layer.msg('日期选择成功: ' + value);
+        }
+      });
+      
+      // 显示初始状态
+      document.getElementById('result').innerHTML = 
+        `初始状态：<br>初始值: ${defaultDate} (2026年2月24日)<br>可选范围: 2026年2月15日及以后的所有日期`;
+    });
+    
+    // 操作函数
+    function getValue() {
+      if (instance) {
+        const value = instance.getValue();
+        layui.layer.msg('当前值: ' + (value || '未选择'));
+      }
+    }
+    
+    function setTomorrow() {
+      if (instance) {
+        const tomorrow = new Date('2026-02-24');
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const tomorrowStr = tomorrow.toISOString().split('T')[0];
+        instance.setValue(tomorrowStr);
+        layui.layer.msg('已设置为2月25日: ' + tomorrowStr);
+      }
+    }
+    
+    function setNextMonth() {
+      if (instance) {
+        const nextMonth = new Date('2026-02-24');
+        nextMonth.setMonth(nextMonth.getMonth() + 1);
+        const nextMonthStr = nextMonth.toISOString().split('T')[0];
+        instance.setValue(nextMonthStr);
+        layui.layer.msg('已设置为3月24日: ' + nextMonthStr);
+      }
+    }
+  </script>
+</body>
+</html>
