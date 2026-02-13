@@ -6,11 +6,7 @@ module.exports = {
   output: {
     path: path.resolve(__dirname, 'dist'),
     filename: 'cycle-calendar-external.min.js',
-    library: {
-      name: 'CycleCalendar',
-      type: 'umd',
-      export: 'default'
-    },
+    // 移除 library 配置，让组件自己处理全局挂载
     globalObject: 'this',
     clean: false // 不清理 dist 目录，保留内置版本
   },

@@ -277,10 +277,21 @@ class CycleCalendar {
 // 创建全局实例
 const cycleCalendar = new CycleCalendar();
 
-// 在浏览器环境中始终挂载到 window
-if (typeof window !== 'undefined') {
-  window.CycleCalendar = cycleCalendar;
-}
+// 强制挂载到全局 - 确保在任何情况下都能访问
+(function() {
+  console.log('开始挂载 CycleCalendar 到全局（外部依赖版本）...');
+  
+  if (typeof window !== 'undefined') {
+    window.CycleCalendar = cycleCalendar;
+    console.log('✅ CycleCalendar 已挂载到 window:', typeof window.CycleCalendar);
+    console.log('✅ CycleCalendar.init 类型:', typeof window.CycleCalendar.init);
+  }
+  
+  if (typeof global !== 'undefined') {
+    global.CycleCalendar = cycleCalendar;
+    console.log('✅ CycleCalendar 已挂载到 global');
+  }
+})();
 
 // 导出模块
 if (typeof module !== 'undefined' && module.exports) {
