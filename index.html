@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CycleCalendar 演示</title>
-  <link href="https://unpkg.com/layui@2.13.3/dist/css/layui.css" rel="stylesheet">
+  <!-- Layui CSS 现在已经打包在组件中，无需单独引入 -->
   <style>
     .demo-container {
       max-width: 800px;
@@ -132,12 +132,13 @@ CycleCalendar.init('#date-picker', {
     </div>
   </div>
 
-  <script src="https://unpkg.com/layui@2.13.3/dist/layui.js"></script>
+  <!-- Layui JS 现在已经打包在组件中，无需单独引入 -->
   <script src="dist/cycle-calendar.min.js"></script>
   <script>
     let instance = null;
     
-    layui.use(['laydate'], function() {
+    // 等待页面加载完成后初始化（内置版本直接使用 CycleCalendar）
+    document.addEventListener('DOMContentLoaded', function() {
       // 设置默认日期和最小可选日期
       const defaultDate = '2026-02-24';  // 默认日期：2月24日
       const minDate = '2026-02-15';      // 最小可选日期：2月15日
@@ -199,7 +200,12 @@ CycleCalendar.init('#date-picker', {
             `年月日: ${date.year}-${date.month}-${date.date}<br>` +
             `距离默认日期(2月24日): ${daysDiff} 天`;
           
-          layui.layer.msg('日期选择成功: ' + value);
+          // 内置版本可以使用 layui.layer（如果需要的话）
+          if (typeof layui !== 'undefined' && layui.layer) {
+            layui.layer.msg('日期选择成功: ' + value);
+          } else {
+            alert('日期选择成功: ' + value);
+          }
         }
       });
       
@@ -212,7 +218,11 @@ CycleCalendar.init('#date-picker', {
     function getValue() {
       if (instance) {
         const value = instance.getValue();
-        layui.layer.msg('当前值: ' + (value || '未选择'));
+        if (typeof layui !== 'undefined' && layui.layer) {
+          layui.layer.msg('当前值: ' + (value || '未选择'));
+        } else {
+          alert('当前值: ' + (value || '未选择'));
+        }
       }
     }
     
@@ -222,7 +232,11 @@ CycleCalendar.init('#date-picker', {
         tomorrow.setDate(tomorrow.getDate() + 1);
         const tomorrowStr = tomorrow.toISOString().split('T')[0];
         instance.setValue(tomorrowStr);
-        layui.layer.msg('已设置为2月25日: ' + tomorrowStr);
+        if (typeof layui !== 'undefined' && layui.layer) {
+          layui.layer.msg('已设置为2月25日: ' + tomorrowStr);
+        } else {
+          alert('已设置为2月25日: ' + tomorrowStr);
+        }
       }
     }
     
@@ -232,7 +246,11 @@ CycleCalendar.init('#date-picker', {
         nextMonth.setMonth(nextMonth.getMonth() + 1);
         const nextMonthStr = nextMonth.toISOString().split('T')[0];
         instance.setValue(nextMonthStr);
-        layui.layer.msg('已设置为3月24日: ' + nextMonthStr);
+        if (typeof layui !== 'undefined' && layui.layer) {
+          layui.layer.msg('已设置为3月24日: ' + nextMonthStr);
+        } else {
+          alert('已设置为3月24日: ' + nextMonthStr);
+        }
       }
     }
   </script>

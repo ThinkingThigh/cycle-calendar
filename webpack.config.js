@@ -9,8 +9,7 @@ module.exports = (env, argv) => {
     output: {
       path: path.resolve(__dirname, 'dist'),
       filename: isProduction ? 'cycle-calendar.min.js' : 'cycle-calendar.js',
-      library: 'CycleCalendar',
-      libraryTarget: 'umd',
+      // 移除 library 配置，让组件自己处理全局挂载
       globalObject: 'this',
       clean: true
     },
@@ -49,15 +48,7 @@ module.exports = (env, argv) => {
         })
       ]
     },
-    externals: {
-      // 不打包 layui，需要外部引入
-      layui: {
-        commonjs: 'layui',
-        commonjs2: 'layui',
-        amd: 'layui',
-        root: 'layui'
-      }
-    },
+    // 移除 externals，将 layui 打包进组件
     devtool: isProduction ? false : 'source-map'
   };
 };

@@ -6,20 +6,39 @@
 
 - 🚀 **简单易用**：一行代码即可初始化
 - ⚡ **快捷选项**：支持自定义快捷选项配置
-- 📦 **独立打包**：单文件引入，无需额外依赖（除 Layui 外）
+- 📦 **完全独立**：内置 Layui 依赖，单文件引入，开箱即用
+- 🎨 **内置样式**：无需单独引入 CSS 文件
+- 💪 **功能完整**：支持日期范围限制、初始值设置等高级功能
 
 ## 安装
 
-### 直接引入
+我们提供两个版本供您选择：
+
+### 版本 1：内置依赖版本（推荐新项目）
 
 ```html
-<!-- 引入 Layui -->
+<!-- 只需引入 CycleCalendar，Layui 已内置 -->
+<script src="dist/cycle-calendar.min.js"></script>
+```
+
+**优点**：开箱即用，无需额外引入 Layui  
+**缺点**：文件较大（约 600KB）  
+**适用场景**：新项目或未使用 Layui 的项目
+
+### 版本 2：外部依赖版本（推荐已有 Layui 项目）
+
+```html
+<!-- 先引入 Layui -->
 <link href="https://unpkg.com/layui@2.13.3/dist/css/layui.css" rel="stylesheet">
 <script src="https://unpkg.com/layui@2.13.3/dist/layui.js"></script>
 
-<!-- 引入 CycleCalendar -->
-<script src="dist/cycle-calendar.min.js"></script>
+<!-- 再引入 CycleCalendar 外部依赖版本 -->
+<script src="dist/cycle-calendar-external.min.js"></script>
 ```
+
+**优点**：文件很小（仅 5KB）  
+**缺点**：需要外部引入 Layui  
+**适用场景**：已经使用 Layui 的项目
 
 ### NPM 安装
 
@@ -31,17 +50,27 @@ npm install cycle-calendar
 import CycleCalendar from 'cycle-calendar';
 ```
 
+> **注意**：由于内置了完整的 Layui 框架，打包后的文件大小约为 600KB（压缩后）。如果你的项目已经使用了 Layui，建议使用外部引入的方式以避免重复打包。
+
 ## 快速开始
 
 ### 引入文件
 
+根据您的项目情况选择对应版本：
+
+**内置版本**：
 ```html
-<!-- 引入 Layui -->
+<!-- 只需引入 CycleCalendar，Layui 和样式已内置 -->
+<script src="dist/cycle-calendar.min.js"></script>
+```
+
+**外部依赖版本**：
+```html
+<!-- 先引入 Layui -->
 <link href="https://unpkg.com/layui@2.13.3/dist/css/layui.css" rel="stylesheet">
 <script src="https://unpkg.com/layui@2.13.3/dist/layui.js"></script>
-
-<!-- 引入 CycleCalendar -->
-<script src="dist/cycle-calendar.min.js"></script>
+<!-- 再引入 CycleCalendar -->
+<script src="dist/cycle-calendar-external.min.js"></script>
 ```
 
 ### 使用示例
@@ -128,15 +157,17 @@ layui.use(['laydate'], function() {
 ### 开发模式
 
 ```bash
-npm install
-npm run build    # 构建组件
-npm run serve    # 启动服务器并自动打开浏览器
+npm install           # 安装依赖
+npm run build         # 构建内置版本
+npm run build:external # 构建外部依赖版本
+npm run build:all     # 构建所有版本
+npm run serve         # 启动服务器并自动打开浏览器
 ```
 
 或者使用一键启动：
 
 ```bash
-npm run start    # 构建并启动服务器
+npm run start         # 构建内置版本并启动服务器
 ```
 
 ### 开发文件监听
@@ -151,15 +182,50 @@ npm run dev
 npm run serve
 ```
 
-演示页面地址：`http://localhost:8080/`
+演示页面地址：
+- 内置版本：`http://localhost:8080/index.html`
+- 外部依赖版本：`http://localhost:8080/demo-external.html`
+
+## 打包说明
+
+### 内置依赖
+- **Layui 2.13.3**：完整的 Layui 框架
+- **jQuery**：Layui 的依赖库
+- **完整样式**：包含所有 Layui CSS 和字体文件
+
+### 体积对比
+
+| 版本 | 文件大小 | 依赖 | 适用场景 |
+|------|----------|------|----------|
+| 内置版本 | ~600KB | 无 | 新项目，未使用 Layui |
+| 外部依赖版本 | ~5KB | 需要 Layui | 已使用 Layui 的项目 |
+
+**内置版本详情**：
+- 压缩后大小：约 600KB
+- 包含字体文件：约 200KB  
+- 核心 JS 代码：约 400KB
+
+### 优化建议
+如果你的项目对体积敏感，可以考虑：
+1. 使用 CDN 方式引入 Layui，然后使用外部依赖版本
+2. 启用 gzip 压缩（可减少 60-70% 传输体积）
+3. 使用懒加载方式按需引入
 
 ## 文件结构
 
 ```
 cycle-calendar/
-├── src/cycle-calendar.js      # 源代码
-├── dist/cycle-calendar.min.js # 生产版本
-├── index.html                 # 演示页面
+├── src/
+│   ├── cycle-calendar.js           # 主组件源代码（内置版本）
+│   ├── cycle-calendar-external.js  # 主组件源代码（外部依赖版本）
+│   └── layui-custom.js             # Layui 依赖封装
+├── dist/
+│   ├── cycle-calendar.min.js       # 内置版本（600KB）
+│   └── cycle-calendar-external.min.js # 外部依赖版本（5KB）
+├── index.html                      # 内置版本演示页面
+├── demo-external.html              # 外部依赖版本演示页面
+├── webpack.config.js               # 内置版本构建配置
+├── webpack.external.config.js     # 外部依赖版本构建配置
 └── README.md
 ```
 

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CycleCalendar 外部依赖版本演示</title>
+  <!-- 引入 Layui CSS -->
+  <link href="https://unpkg.com/layui@2.13.3/dist/css/layui.css" rel="stylesheet">
+  <!-- 引入 CycleCalendar 内置版本 -->
+  <script src="dist/cycle-calendar.min.js"></script>
+  <style>
+    .demo-container {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+    .demo-item {
+      margin-bottom: 30px;
+      padding: 20px;
+      border: 1px solid #e6e6e6;
+      border-radius: 8px;
+      background: #fafafa;
+    }
+    .demo-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #333;
+    }
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+    .btn-group {
+      margin-top: 15px;
+    }
+    .btn-group button {
+      margin-right: 10px;
+      margin-bottom: 5px;
+    }
+    .version-info {
+      background: #e8f4fd;
+      border: 1px solid #b3d8f2;
+      border-radius: 4px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+    .version-info h3 {
+      margin-top: 0;
+      color: #0066cc;
+    }
+    .size-comparison {
+      display: flex;
+      gap: 20px;
+      margin: 10px 0;
+    }
+    .size-item {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      background: #f0f8ff;
+      border-radius: 4px;
+    }
+    .size-item.external {
+      background: #f0fff0;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-container">
+    <div class="version-info">
+      <h3>🚀 外部依赖版本 (External Dependencies)</h3>
+      <p>此版本需要外部引入 Layui 框架，但文件体积更小，适合已经使用 Layui 的项目。</p>
+      
+      <div class="size-comparison">
+        <div class="size-item external">
+          <strong>外部依赖版本</strong><br>
+          <span style="font-size: 24px; color: #28a745;">5KB</span><br>
+          <small>需要外部 Layui</small>
+        </div>
+        <div class="size-item">
+          <strong>内置版本</strong><br>
+          <span style="font-size: 24px; color: #dc3545;">600KB</span><br>
+          <small>包含完整 Layui</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-item">
+      <div class="demo-title">基础日期选择器</div>
+      <input type="text" id="basic-date-picker" class="layui-input" placeholder="选择日期" style="width: 200px;">
+      <div class="btn-group">
+        <button type="button" class="layui-btn layui-btn-sm" onclick="getBasicValue()">获取值</button>
+        <button type="button" class="layui-btn layui-btn-sm layui-btn-normal" onclick="setBasicValue()">设置明天</button>
+      </div>
+      <div id="basic-result" class="result">未选择日期</div>
+    </div>
+
+    <div class="demo-item">
+      <div class="demo-title">带快捷选项的日期选择器</div>
+      <input type="text" id="shortcut-date-picker" class="layui-input" placeholder="选择日期" style="width: 200px;">
+      <div class="btn-group">
+        <button type="button" class="layui-btn layui-btn-sm" onclick="getShortcutValue()">获取值</button>
+        <button type="button" class="layui-btn layui-btn-sm layui-btn-normal" onclick="setShortcutValue()">设置下月</button>
+      </div>
+      <div id="shortcut-result" class="result">未选择日期</div>
+    </div>
+
+    <div class="demo-item">
+      <div class="demo-title">完整配置示例（初始值 + 日期范围 + 快捷选项）</div>
+      <input type="text" id="full-date-picker" class="layui-input" placeholder="选择日期" style="width: 200px;">
+      <div class="btn-group">
+        <button type="button" class="layui-btn layui-btn-sm" onclick="getFullValue()">获取值</button>
+        <button type="button" class="layui-btn layui-btn-sm layui-btn-normal" onclick="setFullValue()">设置6个月后</button>
+      </div>
+      <div id="full-result" class="result">初始值：2026-02-24</div>
+    </div>
+  </div>
+
+  <!-- 引入 Layui JS -->
+  <script src="https://unpkg.com/layui@2.13.3/dist/layui.js"></script>
+  <!-- 引入 CycleCalendar 外部依赖版本 -->
+  <script src="dist/cycle-calendar-external.min.js"></script>
+
+  <script>
+    // 存储实例引用
+    let basicInstance, shortcutInstance, fullInstance;
+
+    // 等待页面加载完成
+    document.addEventListener('DOMContentLoaded', function() {
+      // 基础日期选择器
+      basicInstance = CycleCalendar.init('#basic-date-picker', {
+        onConfirm: function(value, date) {
+          document.getElementById('basic-result').textContent = `选择的日期：${value}`;
+        }
+      });
+
+      // 带快捷选项的日期选择器
+      const today = new Date();
+      const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+      
+      shortcutInstance = CycleCalendar.init('#shortcut-date-picker', {
+        shortcuts: CycleCalendar.generateShortcuts(todayStr),
+        onConfirm: function(value, date) {
+          document.getElementById('shortcut-result').textContent = `选择的日期：${value}`;
+        }
+      });
+
+      // 完整配置示例
+      const defaultDate = '2026-02-24';
+      const minDate = '2026-02-15';
+      
+      console.log('默认日期:', defaultDate);
+      console.log('最小日期:', minDate);
+      console.log('日期比较:', new Date(defaultDate) > new Date(minDate));
+      
+      fullInstance = CycleCalendar.init('#full-date-picker', {
+        value: defaultDate,
+        isInitValue: true,
+        dateRange: {
+          min: minDate
+        },
+        shortcuts: [
+          {
+            text: '1个月后',
+            value: () => CycleCalendar.calculateDate(defaultDate, 1, 0)
+          },
+          {
+            text: '3个月后', 
+            value: () => CycleCalendar.calculateDate(defaultDate, 3, 0)
+          },
+          {
+            text: '6个月后',
+            value: () => CycleCalendar.calculateDate(defaultDate, 6, 0)
+          },
+          {
+            text: '12个月后',
+            value: () => CycleCalendar.calculateDate(defaultDate, 12, 0)
+          }
+        ],
+        onConfirm: function(value, date) {
+          document.getElementById('full-result').textContent = `选择的日期：${value}`;
+        },
+        onReady: function(date) {
+          console.log('日历准备完成:', date);
+        }
+      });
+    });
+
+    // 获取基础日期选择器的值
+    function getBasicValue() {
+      const value = basicInstance.getValue();
+      document.getElementById('basic-result').textContent = `当前值：${value || '未选择'}`;
+    }
+
+    // 设置基础日期选择器的值
+    function setBasicValue() {
+      const tomorrow = CycleCalendar.calculateDate(
+        `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}-${String(new Date().getDate()).padStart(2, '0')}`,
+        0, 1
+      );
+      basicInstance.setValue(tomorrow);
+      document.getElementById('basic-result').textContent = `设置为：${tomorrow}`;
+    }
+
+    // 获取快捷选项日期选择器的值
+    function getShortcutValue() {
+      const value = shortcutInstance.getValue();
+      document.getElementById('shortcut-result').textContent = `当前值：${value || '未选择'}`;
+    }
+
+    // 设置快捷选项日期选择器的值
+    function setShortcutValue() {
+      const nextMonth = CycleCalendar.calculateDate(
+        `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}-${String(new Date().getDate()).padStart(2, '0')}`,
+        1, 0
+      );
+      shortcutInstance.setValue(nextMonth);
+      document.getElementById('shortcut-result').textContent = `设置为：${nextMonth}`;
+    }
+
+    // 获取完整配置日期选择器的值
+    function getFullValue() {
+      const value = fullInstance.getValue();
+      document.getElementById('full-result').textContent = `当前值：${value || '未选择'}`;
+    }
+
+    // 设置完整配置日期选择器的值
+    function setFullValue() {
+      const sixMonthsLater = CycleCalendar.calculateDate('2026-02-24', 6, 0);
+      fullInstance.setValue(sixMonthsLater);
+      document.getElementById('full-result').textContent = `设置为：${sixMonthsLater}`;
+    }
+  </script>
+</body>
+</html>
